@@ -1,0 +1,53 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta name="theme-color" content="#173d35" />
+    <meta name="description" content="Nook — trusted help for everyday home tasks." />
+    <link rel="manifest" href="manifest.webmanifest" />
+    <link rel="stylesheet" href="styles.css" />
+    <title>Nook — Home help, right when you need it</title>
+  </head>
+  <body>
+    <div class="app-shell">
+      <header class="topbar">
+        <button class="location" id="locationButton" aria-label="Change location"><span class="pin">⌖</span><span><small>Serving</small><strong id="locationName">Koramangala, Bengaluru</strong></span><span class="chevron">⌄</span></button>
+        <div class="header-actions"><button class="theme-toggle" id="themeButton" aria-label="Change colour theme">◐</button><button class="profile" data-action="account" aria-label="Open profile">AK</button></div>
+      </header>
+
+      <main id="appContent" aria-live="polite"></main>
+
+      <nav class="bottom-nav" aria-label="Main navigation">
+        <button class="active" data-view="home"><span>⌂</span>Home</button><button data-view="bookings"><span>◷</span>Bookings</button><button data-view="favourites"><span>♡</span>Favourites</button><button data-view="account"><span>◉</span>Account</button>
+      </nav>
+    </div>
+
+    <dialog id="bookingDialog">
+      <button class="close" aria-label="Close">×</button>
+      <div id="bookingContent"></div>
+    </dialog>
+    <dialog id="cityDialog" class="city-dialog">
+      <button class="close" aria-label="Close">×</button>
+      <p class="eyebrow">CHOOSE YOUR CITY</p><h2>Where do you need help?</h2><p>We’ll show available, verified professionals nearby.</p>
+      <div class="city-list" id="cityList"></div>
+    </dialog>
+    <dialog id="themeDialog" class="city-dialog compact-dialog">
+      <button class="close" aria-label="Close">×</button><p class="eyebrow">APPEARANCE</p><h2>Choose a theme</h2>
+      <div class="theme-options"><button data-action="set-theme" data-theme="light">☀ <span><strong>Light</strong><small>Always use the light theme</small></span></button><button data-action="set-theme" data-theme="dark">◐ <span><strong>Dark</strong><small>Easy on the eyes at night</small></span></button><button data-action="set-theme" data-theme="system">◉ <span><strong>System default</strong><small>Match your device setting</small></span></button></div>
+    </dialog>
+    <dialog id="supportDialog" class="city-dialog">
+      <button class="close" aria-label="Close">×</button><div id="supportContent"></div>
+    </dialog>
+    <dialog id="customerAuthDialog" class="city-dialog">
+      <button class="close" aria-label="Close">×</button><div id="customerAuthContent"></div>
+    </dialog>
+    <div id="toast" role="status"></div>
+    <script src="helpers.js"></script>
+    <script src="supabase-config.js"></script>
+    <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+    <script src="supabase-client.js"></script>
+    <script src="app.js"></script>
+    <script src="crud-ui.js"></script>
+  </body>
+</html>
